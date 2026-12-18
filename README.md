@@ -4,6 +4,8 @@ Rediseño personal de un proyecto integrador grupal de la Facultad de Ingenierí
 
 Esta versión es una demostración académica: no procesa pagos reales.
 
+Repositorio complementario: [NOIR Cinema Web](https://github.com/agustinaburellitj-code/noir-cinema-web).
+
 Backend del sistema de venta de entradas de NOIR Cinema, desarrollado con
 Python, Flask y MySQL. El Compose también construye e inicia el frontend Flask
 ubicado en el directorio hermano `noir-cinema-web`.
@@ -77,8 +79,7 @@ Se puede comprobar la conexión entre la API y MySQL consultando:
 curl http://localhost:5000/cartelera
 ```
 
-Como `02_datos_iniciales.sql` todavía no contiene registros, la respuesta
-inicial esperada es una cartelera vacía.
+El archivo `02_datos_iniciales.sql` incorpora sedes, salas, butacas y películas ficticias para la demostración. La cartelera depende de las funciones publicadas y la fecha consultada.
 
 Los puertos se pueden cambiar en `.env` mediante `FRONTEND_PORT` y `API_PORT`.
 La comunicación entre contenedores no depende de esos puertos publicados: el
