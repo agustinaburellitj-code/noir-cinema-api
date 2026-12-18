@@ -1,4 +1,4 @@
--- Cine Paradiso - datos iniciales para desarrollo local
+-- NOIR Cinema - datos iniciales para desarrollo local
 -- Este script puede ejecutarse más de una vez sin duplicar los registros.
 SET NAMES utf8mb4;
 
@@ -9,9 +9,9 @@ START TRANSACTION;
 -- Locales disponibles para la cartelera.
 INSERT INTO locales (id, nombre, direccion, activa)
 VALUES
-    (1, 'Cine Paradiso Centro', 'Av. Corrientes 1234, CABA', TRUE),
-    (2, 'Cine Paradiso Norte', 'Av. Cabildo 2345, CABA', TRUE),
-    (3, 'Cine Paradiso Puerto', 'Av. Alicia Moreau de Justo 850, CABA', TRUE)
+    (1, 'NOIR Cinema Centro', 'Av. Corrientes 1234, CABA', TRUE),
+    (2, 'NOIR Cinema Norte', 'Av. Cabildo 2345, CABA', TRUE),
+    (3, 'NOIR Cinema Puerto', 'Av. Alicia Moreau de Justo 850, CABA', TRUE)
 ON DUPLICATE KEY UPDATE
     nombre = VALUES(nombre),
     direccion = VALUES(direccion),
@@ -120,7 +120,7 @@ ON DUPLICATE KEY UPDATE
 -- Servicios adicionales disponibles (Candy y estacionamiento).
 INSERT INTO servicios (id, nombre, descripcion, precio, activo)
 VALUES
-    (1, 'Combo Paradiso', 'Pochoclos grandes y dos gaseosas medianas.', 14800, TRUE),
+    (1, 'Combo NOIR', 'Pochoclos grandes y dos gaseosas medianas.', 14800, TRUE),
     (2, 'Combo Dúo', 'Pochoclos medianos y dos gaseosas chicas.', 11200, TRUE),
     (3, 'Pochoclos clásicos', 'Pochoclos acaramelados tamaño grande.', 6800, TRUE),
     (4, 'Gaseosa mediana', 'Vaso de 500 ml, sabor a elección.', 4200, TRUE),
