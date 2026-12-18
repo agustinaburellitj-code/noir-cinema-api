@@ -1,4 +1,4 @@
-name: cine-paradiso-api
+name: noir-cinema-api
 
 services:
   db:
@@ -39,7 +39,7 @@ services:
       MOVIES_API_KEY: ${MOVIES_API_KEY:-}
       SMTP_HOST: ${SMTP_HOST:-mailpit}
       SMTP_PORT: ${SMTP_PORT:-1025}
-      SMTP_FROM: ${SMTP_FROM:-entradas@cineparadiso.local}
+      SMTP_FROM: ${SMTP_FROM:-entradas@noir.local}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
@@ -62,7 +62,7 @@ services:
 
   frontend:
     build:
-      context: ${FRONTEND_PATH:-../cine-paradiso-web}
+      context: ${FRONTEND_PATH:-../noir-cinema-web}
       dockerfile: Dockerfile
     environment:
       FLASK_DEBUG: ${FRONTEND_FLASK_DEBUG:-false}

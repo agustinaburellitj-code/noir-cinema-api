@@ -1,8 +1,12 @@
-# Cine Paradiso API
+# NOIR Cinema | API
 
-Backend del sistema de venta de entradas de Cine Paradiso, desarrollado con
+Rediseño personal de un proyecto integrador grupal de la Facultad de Ingeniería (UBA). Se conserva la arquitectura original, el historial y sus aportes. Repositorio de origen: [Kuperph7/cine_paradiso_api](https://github.com/Kuperph7/cine_paradiso_api).
+
+Esta versión es una demostración académica: no procesa pagos reales.
+
+Backend del sistema de venta de entradas de NOIR Cinema, desarrollado con
 Python, Flask y MySQL. El Compose también construye e inicia el frontend Flask
-ubicado en el directorio hermano `cine-paradiso-web`.
+ubicado en el directorio hermano `noir-cinema-web`.
 
 ## Levantar el proyecto con Docker
 
@@ -12,14 +16,14 @@ ubicado en el directorio hermano `cine-paradiso-web`.
 - Docker Compose v2, disponible mediante el comando `docker compose`.
 
 No es necesario instalar Python ni MySQL en la computadora. Los directorios
-`cine_paradiso_api` y `cine-paradiso-web` deben conservarse uno junto al otro.
+`noir-cinema-api` y `noir-cinema-web` deben conservarse uno junto al otro.
 
 ### Configuración inicial
 
 1. Entrar al directorio del backend:
 
    ```bash
-   cd cine_paradiso_api
+   cd noir-cinema-api
    ```
 
 2. Crear el archivo de configuración local:
@@ -252,3 +256,7 @@ para autenticación ausente o inválida, `403` para permisos insuficientes,
 disponibilidad de un recurso. El campo `codigo` permite distinguir el motivo
 específico, por ejemplo un email duplicado, una butaca no disponible o una
 entrada cancelada.
+
+## Marca NOIR
+
+Para una base local existente, ejecutar `sql/06_marca_noir.sql` con MySQL para actualizar únicamente las etiquetas del catálogo original. Mantiene intactos los IDs, usuarios, reservas y compras. No ejecutar contra el entorno del grupo.
