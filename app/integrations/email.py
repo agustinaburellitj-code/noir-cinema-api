@@ -23,11 +23,11 @@ def enviar_entradas_por_email(destinatario, compra):
     mensaje = EmailMessage()
     mensaje["From"] = remitente
     mensaje["To"] = destinatario
-    mensaje["Subject"] = f"Cine Paradiso - Compra #{compra['id']}"
+    mensaje["Subject"] = f"NOIR Cinema - Compra #{compra['id']}"
 
 
     texto = (
-        "¡Gracias por comprar en Cine Paradiso!\n\n"
+        "¡Gracias por comprar en NOIR Cinema!\n\n"
         f"Compra #{compra['id']}\n"
         "Adjuntamos los códigos QR de tus entradas.\n\n"
     )
@@ -45,7 +45,7 @@ def enviar_entradas_por_email(destinatario, compra):
 
         entradas_html += f"""
         <div style="background-color: #ffffff; border-radius: 12px; padding: 14px; margin: 12px 0; text-align: left;">
-            <p style="margin: 0 0 4px 0; font-size: 16px; font-weight: bold; color: #102044;">
+            <p style="margin: 0 0 4px 0; font-size: 16px; font-weight: bold; color: #201d1b;">
                 Butaca {butaca['fila']}{butaca['numero']}
             </p>
             <p style="margin: 0; font-size: 13px; color: #333; word-break: break-all;">
@@ -54,17 +54,17 @@ def enviar_entradas_por_email(destinatario, compra):
         </div>
         """
     html = f"""
-    <div style="background-color: #a7bac8; padding: 30px 15px; width: 100%; box-sizing: border-box;">
-        <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #102044;">
-            <h2>¡Gracias por comprar en Cine Paradiso!</h2>
+    <div style="background-color: #e7e1d8; padding: 30px 15px; width: 100%; box-sizing: border-box;">
+        <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #201d1b;">
+            <h2>¡Gracias por comprar en NOIR Cinema!</h2>
             <p>Tu compra <strong>#{compra['id']}</strong> está lista. Adjuntamos los códigos QR de tus entradas en este correo:</p>
             
-            <div style="background-color: #f7d369; border-radius: 20px; padding: 24px; margin: 20px 0;">
+            <div style="background-color: #d7b88a; border-radius: 20px; padding: 24px; margin: 20px 0;">
                 <h3 style="margin: 0 0 12px 0;">Tus Entradas ({len(compra['entradas'])})</h3>
                 {entradas_html}
             </div>
             
-            <p style="font-size: 12px; color: #333;">Presentá los códigos QR adjuntos al ingresar a la sala - Cine Paradiso</p>
+            <p style="font-size: 12px; color: #333;">Presentá los códigos QR adjuntos al ingresar a la sala - NOIR Cinema</p>
         </div>
     </div>
     """
@@ -182,12 +182,12 @@ def enviar_correo_compra(conn, compra_id):
     #Cuerpo completo del recibo en HTML
 
     html = f"""
-    <div style="background-color: #a7bac8; padding: 30px 15px; width: 100%; box-sizing: border-box;">
-        <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #102044;">
+    <div style="background-color: #e7e1d8; padding: 30px 15px; width: 100%; box-sizing: border-box;">
+        <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #201d1b;">
             <h2>¡Muchas gracias por tu compra, {datos_compra['cliente_nombre']}!</h2>
             <p>Tu pago fue confirmado con éxito. Acá tenés el recibo con el detalle de tu operación:</p>
             
-            <div style="background-color: #f7d369; border-radius: 20px; padding: 24px; margin: 20px 0;">
+            <div style="background-color: #d7b88a; border-radius: 20px; padding: 24px; margin: 20px 0;">
                 <h3 style="margin: 0 0 10px 0;">{datos_compra['pelicula']}</h3>
                 <p style="margin: 4px 0;"><strong>Cine:</strong> {datos_compra['local_nombre']} - {datos_compra['sala']}</p>
                 <p style="margin: 4px 0;"><strong>Fecha y hora:</strong> {datos_compra['fecha_funcion']}</p>
@@ -196,23 +196,23 @@ def enviar_correo_compra(conn, compra_id):
                 
                 {servicios_html}
                 
-                <hr style="border: none; border-top: 1px solid #102044; margin: 16px 0;">
+                <hr style="border: none; border-top: 1px solid #201d1b; margin: 16px 0;">
                 <p style="margin: 4px 0;">Subtotal entradas: ${datos_compra['total_entradas']}</p>
                 <p style="margin: 4px 0;">Subtotal servicios: ${datos_compra['total_servicios']}</p>
                 <p style="font-size: 20px; font-weight: bold; margin: 12px 0 0 0;">Total pagado: ${datos_compra['total']}</p>
             </div>
 
             <div style="margin: 20px 0;">
-                <a href="{url_cancelar}" style="display: inline-block; background-color: #f7d369; color: #102044; border: 2px solid #102044; padding: 12px 28px; border-radius: 999px; font-weight: bold; font-size: 14px; text-decoration: none;">
+                <a href="{url_cancelar}" style="display: inline-block; background-color: #d7b88a; color: #201d1b; border: 2px solid #201d1b; padding: 12px 28px; border-radius: 999px; font-weight: bold; font-size: 14px; text-decoration: none;">
                     Gestionar o cancelar compra
                 </a>
             </div>
 
-            <p style="font-size: 12px; color: #102044; max-width: 420px; margin: 0 auto 14px auto; line-height: 1.4;">
+            <p style="font-size: 12px; color: #201d1b; max-width: 420px; margin: 0 auto 14px auto; line-height: 1.4;">
                 Tenés tiempo hasta el <strong>{fecha_limite} hs</strong> (24 hs antes de la función) para solicitar la cancelación; pasado ese plazo, no se realizan reembolsos.
             </p>
             
-            <p style="font-size: 12px; color: #333;">Recibo de compra #{datos_compra['compra_id']} - Cine Paradiso</p>
+            <p style="font-size: 12px; color: #333;">Recibo de compra #{datos_compra['compra_id']} - NOIR Cinema</p>
         </div>
     </div>
     """
@@ -222,7 +222,7 @@ def enviar_correo_compra(conn, compra_id):
     smtp_port = int(os.getenv("SMTP_PORT", "1025"))
     smtp_user = os.getenv("SMTP_USER")
     smtp_password = os.getenv("SMTP_PASSWORD")
-    remitente = os.getenv("SMTP_FROM") or smtp_user or "entradas@cineparadiso.local"
+    remitente = os.getenv("SMTP_FROM") or smtp_user or "entradas@noir.local"
 
     mensaje = MIMEMultipart("alternative")
     mensaje["Subject"] = f"Recibo de compra #{datos_compra['compra_id']} - {datos_compra['pelicula']}"
@@ -250,7 +250,7 @@ def _enviar_mensaje_html(destinatario, asunto, html):
     remitente = (
         os.getenv("SMTP_FROM")
         or mail_user
-        or "entradas@cineparadiso.local"
+        or "entradas@noir.local"
     )
 
     mensaje = MIMEMultipart("alternative")
@@ -281,14 +281,14 @@ def enviar_correo_registro(destinatario, nombre_usuario):
     smtp_port = int(os.getenv("SMTP_PORT", "1025"))
     smtp_user = os.getenv("SMTP_USER")
     smtp_password = os.getenv("SMTP_PASSWORD")
-    remitente = os.getenv("SMTP_FROM") or smtp_user or "entradas@cineparadiso.local"
+    remitente = os.getenv("SMTP_FROM") or smtp_user or "entradas@noir.local"
 
     html = f"""
-    <div style="background-color: #a7bac8 ; padding: 30px 15px; width: 100%; box-sizing: border-box;">
-        <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #102044;">
-            <h2>¡Bienvenido/a a Cine Paradiso, {nombre_usuario}!</h2>
+    <div style="background-color: #e7e1d8 ; padding: 30px 15px; width: 100%; box-sizing: border-box;">
+        <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #201d1b;">
+            <h2>¡Bienvenido/a a NOIR Cinema, {nombre_usuario}!</h2>
             
-            <div style="background-color: #f7d369; border-radius: 20px; padding: 24px; margin: 20px 0;">
+            <div style="background-color: #d7b88a; border-radius: 20px; padding: 24px; margin: 20px 0;">
                 <p style="font-size: 16px; margin: 0 0 12px 0;">
                     Tu cuenta fue creada correctamente con el correo <strong>{destinatario}</strong>.
                 </p>
@@ -297,12 +297,12 @@ def enviar_correo_registro(destinatario, nombre_usuario):
                 </p>
             </div>
             
-            <p style="font-size: 12px; color: #555;">Equipo de Cine Paradiso</p>
+            <p style="font-size: 12px; color: #555;">Equipo de NOIR Cinema</p>
         </div>
     </div>
     """
     mensaje = MIMEMultipart("alternative")
-    mensaje["Subject"] = "¡Registro exitoso! Bienvenido/a a Cine Paradiso"
+    mensaje["Subject"] = "¡Registro exitoso! Bienvenido/a a NOIR Cinema"
     mensaje["From"] = remitente
     mensaje["To"] = destinatario
     mensaje.attach(MIMEText(html, "html"))
@@ -327,16 +327,16 @@ def enviar_correo_recuperacion_password(
     enlace = f"{frontend_url}/recuperar-password?token={token_recuperacion}"
 
     html = f"""
-    <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #102044;">
+    <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; text-align: center; color: #201d1b;">
         <h2>Hola, {nombre_usuario}</h2>
-        <p>Recibimos una solicitud para restablecer la contraseña de tu cuenta en Cine Paradiso.</p>
+        <p>Recibimos una solicitud para restablecer la contraseña de tu cuenta en NOIR Cinema.</p>
 
-        <div style="background-color: #f7d369; border-radius: 20px; padding: 24px; margin: 20px 0;">
+        <div style="background-color: #d7b88a; border-radius: 20px; padding: 24px; margin: 20px 0;">
             <p style="font-size: 15px; margin: 0 0 16px 0;">
                 Hacé clic en el siguiente botón para elegir tu nueva contraseña (válido por 30 minutos):
             </p>
             <p style="margin: 16px 0;">
-                <a href="{enlace}" style="background-color: #102044; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: bold; display: inline-block;">
+                <a href="{enlace}" style="background-color: #201d1b; color: #ffffff; padding: 12px 24px; border-radius: 999px; text-decoration: none; font-weight: bold; display: inline-block;">
                     Restablecer mi contraseña
                 </a>
             </p>
@@ -353,6 +353,6 @@ def enviar_correo_recuperacion_password(
     """
     return _enviar_mensaje_html(
         destinatario,
-        "Recuperación de contraseña - Cine Paradiso",
+        "Recuperación de contraseña - NOIR Cinema",
         html,
     )
