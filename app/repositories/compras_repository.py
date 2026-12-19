@@ -258,6 +258,20 @@ def contar_estacionamientos_ocupados(
     finally:
         cursor.close()
 
+# Metadata from the purchased showtime, even if it is no longer on sale.
+# Used only for read paths; the cancellation query keeps its original locks.
+_CONTEXTO_COMPRA_CAMPOS = """
+    , p.titulo AS funcion_pelicula, p.poster_url AS funcion_poster_url,
+      p.clasificacion AS funcion_clasificacion, s.nombre AS funcion_sala,
+      l.nombre AS funcion_sucursal, f.formato AS funcion_formato,
+      f.idioma AS funcion_idioma
+"""
+_CONTEXTO_COMPRA_JOINS = """
+    INNER JOIN peliculas AS p ON p.id = f.pelicula_id
+    INNER JOIN salas AS s ON s.id = f.sala_id
+    INNER JOIN locales AS l ON l.id = s.local_id
+"""
+
 def listar_compras(conexion, usuario_id=None, estado=None):
     condiciones = []
     parametros = []
@@ -282,8 +296,10 @@ def listar_compras(conexion, usuario_id=None, estado=None):
             c.total_servicios,
             c.total,
             f.fecha_hora AS funcion_fecha_hora
+            {_CONTEXTO_COMPRA_CAMPOS}
         FROM compras AS c
         INNER JOIN funciones AS f ON f.id = c.funcion_id
+        {_CONTEXTO_COMPRA_JOINS}
         {where}
         ORDER BY c.fecha_hora DESC, c.id DESC
     """
@@ -297,6 +313,8 @@ def listar_compras(conexion, usuario_id=None, estado=None):
 
 def buscar_compra_por_id(conexion, compra_id, bloquear=False):
     bloqueo = " FOR UPDATE" if bloquear else ""
+    contexto_campos = "" if bloquear else _CONTEXTO_COMPRA_CAMPOS
+    contexto_joins = "" if bloquear else _CONTEXTO_COMPRA_JOINS
     consulta = f"""
         SELECT
             c.id,
@@ -310,8 +328,10 @@ def buscar_compra_por_id(conexion, compra_id, bloquear=False):
             c.total_servicios,
             c.total,
             f.fecha_hora AS funcion_fecha_hora
+            {contexto_campos}
         FROM compras AS c
         INNER JOIN funciones AS f ON f.id = c.funcion_id
+        {contexto_joins}
         WHERE c.id = %s{bloqueo}
     """
     cursor = conexion.cursor(dictionary=True)
