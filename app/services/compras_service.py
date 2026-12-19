@@ -83,7 +83,14 @@ def _serializar_entrada(entrada):
 
 def _completar_compra(conexion, compra):
     resultado = dict(compra)
-    resultado.pop("funcion_fecha_hora", None)
+    fecha_funcion = resultado.pop("funcion_fecha_hora", None)
+    if "funcion_pelicula" in resultado:
+        resultado["funcion"] = {
+            "fecha_hora": _fecha_iso(fecha_funcion),
+            **{campo: resultado.pop("funcion_" + campo, None)
+               for campo in ("pelicula", "poster_url", "clasificacion", "sala",
+                             "sucursal", "formato", "idioma")},
+        }
     for campo in (
         "id",
         "usuario_id",
