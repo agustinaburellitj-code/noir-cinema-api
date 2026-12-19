@@ -261,3 +261,17 @@ entrada cancelada.
 ## Marca NOIR
 
 Para una base local existente, ejecutar `sql/06_marca_noir.sql` con MySQL para actualizar únicamente las etiquetas del catálogo original. Mantiene intactos los IDs, usuarios, reservas y compras. No ejecutar contra el entorno del grupo.
+
+### Ampliar las salas de demostración
+
+Con la API y MySQL levantados, ejecutar desde la carpeta de este repositorio:
+
+```powershell
+docker compose exec -T api python -m app.seed_noir_salas
+```
+
+El comando opcional renombra las salas de estadísticas a Sala 2 cuando no existe ese nombre y crea una Sala 3 por sucursal NOIR (Centro: 96 butacas; Norte: 70; Puerto: 108). Es idempotente: no modifica dimensiones ni IDs existentes, no duplica salas y no genera funciones ni compras. Las funciones se programan desde Administración.
+
+### Catálogo externo TMDB
+
+Copiar `.env.example` a `.env` solo si aún no existe. Completar `MOVIES_API_KEY` con la API Key de TMDB (v3). El archivo `.env` es local e ignorado por Git. Recrear el servicio `api` para que Docker lea la variable. No publicar ni compartir la clave.
