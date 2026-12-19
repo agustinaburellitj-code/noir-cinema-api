@@ -14,6 +14,7 @@ from app.repositories.salas_repository import (
     desactivar_butacas_de_sala,
     existe_sala_con_nombre,
     listar_butacas_de_sala,
+    listar_locales,
     listar_salas as consultar_salas_repository,
 )
 
@@ -108,7 +109,14 @@ def listar_salas(incluir_inactivas=False):
     conexion = get_db_connection()
     try:
         salas = consultar_salas_repository(conexion, incluir_inactivas)
-        return {"salas": [_serializar_sala(sala) for sala in salas]}
+        locales = listar_locales(conexion)
+        return {
+            "salas": [_serializar_sala(sala) for sala in salas],
+            "locales": [
+                {"id": int(local["id"]), "nombre": local["nombre"], "activa": bool(local["activa"])}
+                for local in locales
+            ],
+        }
     finally:
         conexion.close()
 
