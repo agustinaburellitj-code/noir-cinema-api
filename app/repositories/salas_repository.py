@@ -52,18 +52,30 @@ def listar_salas(conexion, incluir_inactivas=False):
         SELECT
             s.id,
             s.local_id,
+            l.nombre AS local_nombre,
             s.nombre,
             s.filas,
             s.butacas_por_fila,
             s.filas * s.butacas_por_fila AS capacidad,
             s.activa
         FROM salas AS s
+        INNER JOIN locales AS l ON l.id = s.local_id
         {condicion}
         ORDER BY s.local_id, s.nombre, s.id
     """
     cursor = conexion.cursor(dictionary=True)
     try:
         cursor.execute(consulta)
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+
+
+def listar_locales(conexion):
+    """Sucursales registradas, incluso las que todavía no tienen salas."""
+    cursor = conexion.cursor(dictionary=True)
+    try:
+        cursor.execute("SELECT id, nombre, activa FROM locales ORDER BY nombre, id")
         return cursor.fetchall()
     finally:
         cursor.close()
